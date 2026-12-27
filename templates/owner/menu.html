@@ -22,8 +22,7 @@
     <select name="category" aria-label="Category">
         <option value="">All categories</option>
         {% for c in categories %}
-        <option value="{{ c.pk }}" {% if category== c.pk|stringformat:
-        'd' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        <option value="{{ c.pk }}" {% if category == c.pk|stringformat:'d' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
     </select>
     <button class="m-btn-2"><span class="m-btn-2__label">Search</span></button>
 </form>
@@ -52,8 +51,7 @@
 {% if page.has_other_pages %}
 <nav class="row" aria-label="Pages">
     {% for n in page.paginator.page_range %}<a
-        href="?page={{ n }}&q={{ q|urlencode }}&category={{ category|urlencode }}" {% if n== page.number
-        %}aria-current="page" {% endif %}>{{ n }}</a>{% endfor %}
+        href="?page={{ n }}&q={{ q|urlencode }}&category={{ category|urlencode }}" {% if n == page.number %}aria-current="page" {% endif %}>{{ n }}</a>{% endfor %}
 </nav>
 {% endif %}
 {% endwith %}
