@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<section class="sheet">
+    <h1 class="m-text-3">Checkout</h1>
+    <ul>{% for d, qty, amount in lines %}
+        <li class="line"><span>{{ d.name }} × {{ qty }}</span><span>{{ restaurant.currency }} {{ amount }}</span></li>
+        {% endfor %}
+    </ul>
+    {% include 'customer/totals.html' %}
+    <form method="post" class="fields">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="m-btn"><span class="m-btn__label">Place order</span></button>
+    </form>
+    <a class="m-link" href="{% url 'restaurant' restaurant.slug %}">Back to menu</a>
+</section>
+{% endblock %}

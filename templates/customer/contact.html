@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<section class="sheet">
+    <h1 class="m-text-3">Contact {{ restaurant.name }}</h1>
+    <p>Address: {{ restaurant.address|default:'Not added yet' }}</p>
+    <p>Phone: {{ restaurant.phone|default:'Not added yet' }}</p>
+    <a class="m-link" href="{% url 'restaurant' restaurant.slug %}">Back to menu</a>
+</section>
+{% endblock %}

@@ -2,7 +2,8 @@ RESTO FLOW - PROGRESS (cumulative), 28 December 2026
 
 COMPLETED PARTS: 1 (Foundation), 2 (Data), 3 (Permissions),
   4 (Login and Google; real Google login tried and working),
-  5 (Owner menu management, checked working in the browser)
+  5 (Owner menu management, checked working in the browser),
+  6 (Customer ordering)
 AFTER PART 4 (login update, files delivered; check they are copied):
   "/" opens login; one login page for site and /admin; username or
   email login; new design in css/login.css.
@@ -37,9 +38,12 @@ DECISIONS
 - fix_tags.py (next to manage.py) repairs damaged template tags.
 - Code is on GitHub: UnknownTyagi/resto-flow. Commit and push after
   every part. Never commit .env or Google key files.
+- Customer pages are in myapp/customer.py; order creation is in
+  services/orders.py (use it for waiter orders too). Cart is kept
+  in the session, one per restaurant. No payment yet (Part 10).
 
 PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
   Pillow 12.0.0, django-allauth[socialaccount] 65.18.0
 
-TESTS: python manage.py test myapp  (17 expected)
-NEXT STEP: Part 6 (Customer ordering)
+TESTS: python manage.py test myapp  (20 expected)
+NEXT STEP: Part 7 (Order engine and tracking)

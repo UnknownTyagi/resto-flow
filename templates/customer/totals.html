@@ -1,0 +1,14 @@
+<dl class="sums">
+    <div>
+        <dt>Subtotal</dt>
+        <dd>{{ restaurant.currency }} {{ subtotal }}</dd>
+    </div>
+    <div>
+        <dt>Tax ({{ restaurant.tax_percent|floatformat }}%)</dt>
+        <dd>{{ restaurant.currency }} {{ tax }}</dd>
+    </div>
+    <div class="sums__total">
+        <dt>Total</dt>
+        <dd>{{ restaurant.currency }} {{ total }}</dd>
+    </div>
+</dl>

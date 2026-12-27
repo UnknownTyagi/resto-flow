@@ -1,12 +1,66 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
-<section class="page">
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<header class="banner m-surface-4">
     <h1 class="m-text-3">{{ restaurant.name }}</h1>
-    <ul class="list">{% for d in dishes %}
-        <li>{{ d.name }} - {{ restaurant.currency }} {{ d.price }}</li>
-        {% empty %}
-        <li>No dishes yet.</li>
-        {% endfor %}
-    </ul>
-</section>
+    <p>Dine in, takeaway or delivery. <a class="m-link" href="{% url 'contact' restaurant.slug %}">Contact</a></p>
+</header>
+<div class="order">
+    <nav class="cats" aria-label="Menu categories">
+        {% for label, url, active in categories %}<a href="{{ url }}" {% if active %}aria-current="page" {% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    <section class="shelf">
+        <div class="bar">
+            {% for label, url, active in filters %}<a class="pill" href="{{ url }}" {% if active %}aria-current="page"
+                                                      {% endif %}>{{ label }}</a>{% endfor %}
+            <form><input type="hidden" name="f" value="{{ f }}"><input type="hidden" name="category"
+                                                                       value="{{ category }}"><input name="q"
+                                                                                                     value="{{ q }}"
+                                                                                                     placeholder="Search menu"
+                                                                                                     aria-label="Search menu">
+            </form>
+        </div>
+        <ul class="grid">
+            {% for d in dishes %}
+            <li class="card">
+                {% if d.photo %}<img src="{{ d.photo.url }}" alt="">{% endif %}
+                <strong>{{ d.name }}</strong>
+                <p>{{ d.description }}</p>
+                <div class="card__foot">
+                    <span>{{ restaurant.currency }} {{ d.price }}</span>
+                    {% if d.is_available %}
+                    <form method="post" action="{% url 'cart_change' restaurant.slug %}">{% csrf_token %}<input
+                            type="hidden" name="query" value="{{ query }}">
+                        <button class="add" name="dish" value="{{ d.pk }}">+ Add</button>
+                    </form>
+                    {% else %}<span class="sold">Sold out</span>{% endif %}
+                </div>
+            </li>
+            {% empty %}
+            <li>No dishes found.</li>
+            {% endfor %}
+        </ul>
+    </section>
+    <aside class="cart" aria-label="Your cart">
+        <h2>Your cart ({{ count }})</h2>
+        {% for d, qty, amount in lines %}
+        <div class="line">
+            <span>{{ d.name }}<br><small>{{ restaurant.currency }} {{ amount }}</small></span>
+            <form method="post" action="{% url 'cart_change' restaurant.slug %}">{% csrf_token %}<input type="hidden"
+                                                                                                        name="query"
+                                                                                                        value="{{ query }}"><input
+                    type="hidden" name="dish" value="{{ d.pk }}">
+                <button name="step" value="-1" aria-label="One less">−</button>
+                {{ qty }}
+                <button name="step" value="1" aria-label="One more">+</button>
+            </form>
+        </div>
+        {% empty %}<p>Your cart is empty.</p>{% endfor %}
+        {% if lines %}
+        {% include 'customer/totals.html' %}
+        <a class="m-btn" href="{% url 'checkout' restaurant.slug %}"><span class="m-btn__label">Checkout</span></a>
+        {% endif %}
+    </aside>
+</div>
 {% endblock %}

@@ -1,0 +1,168 @@
+.banner {
+    display: grid;
+    gap: 8px;
+    padding: 36px var(--space-1);
+}
+
+.order {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+    padding: 24px var(--space-1);
+}
+
+.cats {
+    display: grid;
+    gap: 4px;
+}
+
+.cats a {
+    padding: 10px 12px;
+}
+
+.cats a[aria-current] {
+    background: var(--color-3);
+    border-left: 2px solid var(--color-7);
+}
+
+.shelf {
+    display: grid;
+    gap: 18px;
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bar form {
+    margin-left: auto;
+}
+
+.bar input, .fields input, .fields select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-4);
+    background: var(--color-1);
+}
+
+.pill {
+    padding: 8px 14px;
+    border: 1px solid var(--color-4);
+}
+
+.pill[aria-current] {
+    background: var(--color-2);
+    color: var(--color-1);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--color-4);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--color-8);
+}
+
+.card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.add {
+    padding: 6px 14px;
+    border: 0;
+    background: var(--color-2);
+    color: var(--color-1);
+}
+
+.sold {
+    color: var(--color-7);
+}
+
+.cart {
+    position: sticky;
+    top: 16px;
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-4);
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--color-4);
+}
+
+.sums div {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+}
+
+.sums__total {
+    font-size: 20px;
+    font-weight: 500;
+    border-top: 1px solid var(--color-2);
+}
+
+.sheet {
+    display: grid;
+    gap: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px var(--space-1);
+}
+
+.fields {
+    display: grid;
+    gap: 8px;
+}
+
+.fields input, .fields select {
+    width: 100%;
+}
+
+.fields .errorlist {
+    color: var(--color-7);
+}
+
+@media (max-width: 900px) {
+    .order {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cats {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .cart {
+        position: static;
+    }
+}

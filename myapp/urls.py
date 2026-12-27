@@ -1,7 +1,7 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import include, path
 
-from . import owner_menu, views
+from . import customer, owner_menu, views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -10,7 +10,11 @@ urlpatterns = [
     path('accounts/login/', views.LoginPage.as_view(), name='login'),
     path('accounts/logout/', LogoutView.as_view(), name='logout'),
     path('accounts/', include('allauth.urls')),  # Google pages
-    path('r/<slug:slug>/', views.restaurant_home, name='restaurant'),
+    path('r/<slug:slug>/', customer.menu, name='restaurant'),
+    path('r/<slug:slug>/cart/', customer.cart_change, name='cart_change'),
+    path('r/<slug:slug>/checkout/', customer.checkout, name='checkout'),
+    path('r/<slug:slug>/order/<int:number>/', customer.order_done, name='order_done'),
+    path('r/<slug:slug>/contact/', customer.contact, name='contact'),
     path('r/<slug:slug>/owner/', views.owner, name='owner'),
     path('r/<slug:slug>/waiter/', views.waiter, name='waiter'),
     path('r/<slug:slug>/kitchen/', views.kitchen, name='kitchen'),
