@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="staff">
+    <aside class="sidebar m-surface-4">
+        <p class="topbar__brand">{{ request.restaurant.name }}</p>
+        {% if request.role == 'OWNER' %}
+        <nav aria-label="Owner">
+            <a href="{% url 'owner' request.restaurant.slug %}">Dashboard</a>
+            <a href="{% url 'menu' request.restaurant.slug %}">Menu</a>
+        </nav>
+        <p>Your restaurants</p>
+        {% endif %}
+        <nav aria-label="Your restaurants">
+            {% for name, url, active in request.switcher %}
+            <a href="{{ url }}" {% if active %}aria-current="page" {% endif %}>{{ name }}</a>
+            {% endfor %}
+        </nav>
+    </aside>
+    <section class="page">
+        {% block main %}
+        <h1 class="m-text-3">{{ title }}: {{ heading }}</h1>
+        <ul class="list">{% for row in rows %}
+            <li>{{ row }}</li>
+            {% empty %}
+            <li>Nothing here yet.</li>
+            {% endfor %}
+        </ul>
+        {% endblock %}
+    </section>
+</div>
+{% endblock %}

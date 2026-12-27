@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static socialaccount %}
+{% block title %}Log in{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+<div class="auth">
+    <div class="auth__card">
+        <div class="auth__media">
+            <video autoplay muted loop playsinline aria-hidden="true">
+                <source src="{% static 'video/login.mp4' %}" type="video/mp4">
+            </video>
+            <p>From table to kitchen,<br>in one flow.</p>
+        </div>
+        <section class="auth__panel">
+            <p class="auth__brand">RESTO FLOW</p>
+            <h1>Welcome back</h1>
+            <p class="auth__muted">Log in to continue.</p>
+            {% if form.non_field_errors or messages %}
+            <div class="auth__error" role="alert">{{ form.non_field_errors }}{% for message in messages %}<p>{{ message
+                }}</p>{% endfor %}
+            </div>
+            {% endif %}
+            <form method="post" class="auth__form">{% csrf_token %}
+                <label>Username or email<input name="username" required autocomplete="username"></label>
+                <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="auth__primary">Log in</button>
+            </form>
+            {% if google_client_id %}
+            <p class="auth__or">or</p>
+            <form method="post" action="{% provider_login_url 'google' next=next %}" class="auth__form">{% csrf_token %}
+                <button class="auth__secondary">Continue with Google</button>
+            </form>
+            {% endif %}
+            <p class="auth__muted auth__foot">Forgot your password? Ask the owner.</p>
+        </section>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if google_client_id %}
+<div id="g_id_onload" data-client_id="{{ google_client_id }}" data-context="signin" data-auto_prompt="true"
+     data-login_uri="{{ request.scheme }}://{{ request.get_host }}{% url 'google_login_by_token' %}"></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+{% endif %}
+{% endblock %}

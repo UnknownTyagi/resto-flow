@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page">
+    <h1 class="m-text-3">{{ restaurant.name }}</h1>
+    <ul class="list">{% for d in dishes %}
+        <li>{{ d.name }} - {{ restaurant.currency }} {{ d.price }}</li>
+        {% empty %}
+        <li>No dishes yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

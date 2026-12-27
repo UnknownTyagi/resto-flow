@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero__copy">
+        <h1 class="m-text-2">From table to kitchen, in one flow</h1>
+        <p class="m-text-5">Ordering, kitchen, billing and stock for every restaurant, each kept separate.</p>
+        <a class="m-btn" href="#order-flow"><span class="m-btn__label">See how an order moves</span></a>
+    </div>
+    <div class="bill" id="order-flow">
+        <div class="bill__head"><strong>Order ticket</strong><span>How it moves</span></div>
+        <ol>
+            <li class="bill__row"><span class="bill__name">Received</span><span>Customer or waiter</span></li>
+            <li class="bill__row"><span class="bill__name">Accepted</span><span>Waiter or kitchen</span></li>
+            <li class="bill__row"><span class="bill__name">Preparing</span><span>Kitchen</span></li>
+            <li class="bill__row"><span class="bill__name">Ready</span><span>Kitchen</span></li>
+            <li class="bill__row"><span class="bill__name">Served</span><span>Waiter</span></li>
+        </ol>
+    </div>
+</section>
+{% endblock %}

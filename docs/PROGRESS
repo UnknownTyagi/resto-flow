@@ -1,0 +1,35 @@
+RESTO FLOW - PROGRESS (cumulative), 27 December 2026
+
+COMPLETED PARTS: 1 (Foundation), 2 (Data), 3 (Permissions),
+  4 (Login and Google; real Google login tried and working),
+  5 (Owner menu management)
+AFTER PART 4 (login update, files delivered; check they are copied):
+  "/" opens login; one login page for site and /admin; username or
+  email login; new design in css/login.css.
+  Needs in settings.py: ACCOUNT_LOGIN_METHODS = {'username', 'email'}
+
+DECISIONS
+- Secrets in .env (SECRET_KEY, DEBUG, DEMO_PASSWORD, GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET), read with python-dotenv.
+- Models are in myapp/models/. Built-in User kept. TenantModel checks
+  "same restaurant" in clean(), so forms must call full_clean().
+- Staff views use @restaurant_required(role) from permissions.py.
+  Each role opens only its own page.
+- views.py and urls.py are not split into packages. Each new area
+  gets its own module (owner_menu.py); urls stay in urls.py.
+- Owner pages extend staff/dashboard.html (block main); styles in
+  css/owner.css. Run server: python manage.py runserver localhost:8000
+- Invites are claimed only by verified Google logins, and are added
+  in /admin until Part 12.
+- A Google email that already belongs to a password account is not
+  auto-linked.
+- templates/home.html is no longer used.
+- Demo users: customer01, owner01/02, waiter01/02, chef01/02.
+  Owner01 (capital O) is the superuser.
+- Staff pages are simple lists until Parts 5-12.
+
+PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
+  Pillow 12.0.0, django-allauth[socialaccount] 65.18.0
+
+TESTS: python manage.py test myapp  (17 expected)
+NEXT STEP: Part 6 (Customer ordering)

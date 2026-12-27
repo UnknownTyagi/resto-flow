@@ -1,0 +1,60 @@
+{% extends 'staff/dashboard.html' %}
+{% load static %}
+{% block main %}
+<link rel="stylesheet" href="{% static 'css/owner.css' %}">
+{% with slug=request.restaurant.slug %}
+<h1 class="m-text-3">Menu</h1>
+<div class="row">
+    <a class="m-btn" href="{% url 'dish_add' slug %}"><span class="m-btn__label">Add dish</span></a>
+    <a class="m-btn-2" href="{% url 'category_add' slug %}"><span class="m-btn-2__label">Add category</span></a>
+</div>
+<ul class="row">
+    {% for c in categories %}
+    <li class="chip"><a href="{% url 'category_edit' slug c.pk %}">{{ c.name }}</a>
+        <form method="post" action="{% url 'category_delete' slug c.pk %}">{% csrf_token %}
+            <button class="linkbtn" aria-label="Delete {{ c.name }}">×</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+<form class="row">
+    <input name="q" value="{{ q }}" placeholder="Search dishes" aria-label="Search dishes">
+    <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        {% for c in categories %}
+        <option value="{{ c.pk }}" {% if category== c.pk|stringformat:
+        'd' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <button class="m-btn-2"><span class="m-btn-2__label">Search</span></button>
+</form>
+<ul class="dishes">
+    {% for d in page %}
+    <li class="dish">
+        {% if d.photo %}<img src="{{ d.photo.url }}" alt="">{% else %}
+        <div class="dish__none">No photo</div>
+        {% endif %}
+        <strong>{{ d.name }}</strong>
+        <span>{{ d.category.name }} · {{ request.restaurant.currency }} {{ d.price }}</span>
+        <div class="row">
+            <a class="m-link" href="{% url 'dish_edit' slug d.pk %}">Edit</a>
+            <form method="post" action="{% url 'dish_toggle' slug d.pk %}">{% csrf_token %}
+                <button class="linkbtn">{% if d.is_available %}Mark sold out{% else %}Sold out: undo{% endif %}</button>
+            </form>
+            <form method="post" action="{% url 'dish_delete' slug d.pk %}">{% csrf_token %}
+                <button class="linkbtn danger">Delete</button>
+            </form>
+        </div>
+    </li>
+    {% empty %}
+    <li>No dishes found.</li>
+    {% endfor %}
+</ul>
+{% if page.has_other_pages %}
+<nav class="row" aria-label="Pages">
+    {% for n in page.paginator.page_range %}<a
+        href="?page={{ n }}&q={{ q|urlencode }}&category={{ category|urlencode }}" {% if n== page.number
+        %}aria-current="page" {% endif %}>{{ n }}</a>{% endfor %}
+</nav>
+{% endif %}
+{% endwith %}
+{% endblock %}

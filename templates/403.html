@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}You cannot open this page{% endblock %}
+{% block content %}
+<section class="page">
+    <h1 class="m-text-3">You cannot open this page</h1>
+    <p>It belongs to another role or restaurant.</p>
+    <a class="m-link" href="{% url 'home' %}">Back to home</a>
+</section>
+{% endblock %}

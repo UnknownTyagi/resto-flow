@@ -1,0 +1,13 @@
+{% extends 'staff/dashboard.html' %}
+{% load static %}
+{% block main %}
+<link rel="stylesheet" href="{% static 'css/owner.css' %}">
+<h1 class="m-text-3">{{ title }}</h1>
+<form method="post" enctype="multipart/form-data" class="editor">{% csrf_token %}
+    {{ form.as_p }}
+    <div class="row">
+        <button class="m-btn"><span class="m-btn__label">Save</span></button>
+        <a class="m-link" href="{% url 'menu' request.restaurant.slug %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

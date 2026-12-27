@@ -1,0 +1,79 @@
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.row input, .row select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--color-4);
+    background: var(--color-1);
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-4);
+}
+
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.dish {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--color-4);
+}
+
+.dish img, .dish__none {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--color-3);
+}
+
+.dish__none {
+    display: grid;
+    place-items: center;
+    color: var(--color-8);
+}
+
+.danger {
+    color: var(--color-7);
+}
+
+a[aria-current="page"] {
+    font-weight: 700;
+}
+
+.editor {
+    display: grid;
+    gap: 8px;
+    width: min(100%, 520px);
+}
+
+.editor label {
+    display: block;
+    font-weight: 500;
+}
+
+.editor input:not([type="checkbox"]):not([type="file"]), .editor select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--color-4);
+}
+
+.editor .errorlist {
+    color: var(--color-7);
+}

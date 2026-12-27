@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="page">
+    <h1 class="m-text-3">Page not found</h1>
+    <p>Check the address and try again.</p>
+    <a class="m-link" href="{% url 'home' %}">Back to home</a>
+</section>
+{% endblock %}

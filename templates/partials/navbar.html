@@ -1,0 +1,14 @@
+<header class="topbar">
+    <a class="topbar__brand" href="{% url 'home' %}">Resto Flow</a>
+    <nav class="topbar__links" aria-label="Main">
+        <a class="m-link" href="{% url 'restaurants' %}">Restaurants</a>
+        {% if user.is_authenticated %}
+        <a class="m-link" href="{% url 'go' %}">My page</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+            <button class="linkbtn">Log out</button>
+        </form>
+        {% else %}
+        <a class="m-link" href="{% url 'login' %}">Log in</a>
+        {% endif %}
+    </nav>
+</header>
