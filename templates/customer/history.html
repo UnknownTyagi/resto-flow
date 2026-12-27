@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<section class="sheet sheet--wide">
+    <h1 class="m-text-3">My orders</h1>
+    <ul>{% for o in orders %}
+        <li class="line">
+            <span><strong>RF{{ o.number }}</strong> · {{ o.status|title }}<br>
+                <small>{{ o.created|date:'d M Y, g:i A' }} · {% for i in o.items.all %}{{ i.name_snapshot }} × {{ i.qty }}{% if not forloop.last %}, {% endif %}{% endfor %}</small></span>
+            <span>{{ restaurant.currency }} {{ o.total }}<br>
+                <a class="m-link" href="{% url 'track' restaurant.slug o.number %}">Track</a>
+                <a class="m-link" href="{% url 'receipt' restaurant.slug o.number %}">PDF</a></span>
+        </li>
+        {% empty %}
+        <li>You have no orders here yet.</li>
+        {% endfor %}
+    </ul>
+    <a class="m-link" href="{% url 'restaurant' restaurant.slug %}">Back to menu</a>
+</section>
+{% endblock %}

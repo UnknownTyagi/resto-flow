@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<section class="sheet">
+    <h1 class="m-text-3">Track your order</h1>
+    <p>Enter your order number to see the latest status.</p>
+    <form class="fields"><input name="number" placeholder="RF201" aria-label="Order number" required>
+        <button class="m-btn"><span class="m-btn__label">Track order</span></button>
+    </form>
+    <a class="m-link" href="{% url 'history' restaurant.slug %}">See all my orders</a>
+</section>
+{% endblock %}

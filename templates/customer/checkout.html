@@ -2,17 +2,46 @@
 {% load static %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/customer.css' %}">
-<section class="sheet">
+<section class="sheet sheet--wide">
     <h1 class="m-text-3">Checkout</h1>
     <ul>{% for d, qty, amount in lines %}
         <li class="line"><span>{{ d.name }} × {{ qty }}</span><span>{{ restaurant.currency }} {{ amount }}</span></li>
         {% endfor %}
     </ul>
     {% include 'customer/totals.html' %}
-    <form method="post" class="fields">{% csrf_token %}
-        {{ form.as_p }}
+    <form method="post" class="fields" id="checkout">{% csrf_token %}
+        {{ form.non_field_errors }}
+        <p>{{ form.order_type.label_tag }} {{ form.order_type }} {{ form.order_type.errors }}</p>
+        <p>{{ form.pax.label_tag }} {{ form.pax }} {{ form.pax.errors }}</p>
+        <fieldset class="floor" data-show="DINE_IN">
+            <legend>Choose your table</legend>
+            {{ form.table.errors }}
+            <p class="floor__key">
+                <span class="key key--available">Available</span>
+                <span class="key key--chosen">Your choice</span>
+                <span class="key key--occupied">Occupied</span>
+                <span class="key key--reserved">Reserved</span>
+            </p>
+            <div class="floor__plan">
+                {% for t in form.floor %}
+                <label class="seat seat--{{ t.state }}">
+                    <input type="radio" name="table" value="{{ t.table.pk }}" data-seats="{{ t.table.seats }}"
+                           {% if t.checked %}checked{% endif %} {% if not t.free %}disabled data-taken{% endif %}>
+                    <span class="seat__chairs">{% for c in t.top %}<i></i>{% endfor %}</span>
+                    <span class="seat__top"><strong>T{{ t.table.number }}</strong>
+                        <small>{% if t.state == 'mine' %}Your table{% else %}{{ t.table.seats }} seats{% endif %}</small></span>
+                    <span class="seat__chairs">{% for c in t.bottom %}<i></i>{% endfor %}</span>
+                </label>
+                {% empty %}<p>No tables have been set up.</p>{% endfor %}
+                <p class="floor__door">Entrance</p>
+            </div>
+        </fieldset>
+        <p data-show="DELIVERY">{{ form.address.label_tag }} {{ form.address }} {{ form.address.errors }}</p>
+        <p>{{ form.note.label_tag }} {{ form.note }} {{ form.note.errors }}</p>
         <button class="m-btn"><span class="m-btn__label">Place order</span></button>
     </form>
     <a class="m-link" href="{% url 'restaurant' restaurant.slug %}">Back to menu</a>
 </section>
 {% endblock %}
+{% block scripts %}
+<script src="{% static 'js/checkout.js' %}"></script>{% endblock %}

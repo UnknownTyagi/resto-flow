@@ -5,10 +5,18 @@
 <section class="sheet">
     <h1 class="m-text-3">Order RF{{ order.number }} placed</h1>
     <p>{{ order.restaurant.name }} has received your order. Total: {{ order.restaurant.currency }} {{ order.total }}</p>
+    {% if order.table %}<p>Table {{ order.table.number }}</p>{% endif %}
+    {% if order.address %}<p>Address: {{ order.address }}</p>{% endif %}
     <ul>{% for i in order.items.all %}
         <li class="line"><span>{{ i.name_snapshot }}</span><span>× {{ i.qty }}</span></li>
         {% endfor %}
     </ul>
+    <a class="m-btn" href="{% url 'track' order.restaurant.slug order.number %}"><span
+            class="m-btn__label">Track order</span></a>
+    <a class="m-link" id="receipt" href="{% url 'receipt' order.restaurant.slug order.number %}"
+       {% if download %}data-auto{% endif %}>Download receipt (PDF)</a>
     <a class="m-link" href="{% url 'restaurant' order.restaurant.slug %}">Order more</a>
 </section>
 {% endblock %}
+{% block scripts %}
+<script src="{% static 'js/receipt.js' %}"></script>{% endblock %}

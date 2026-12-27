@@ -53,8 +53,8 @@ class Command(BaseCommand):
                 Membership.objects.get_or_create(
                     user=self.user(f'{prefix}0{index}', password), restaurant=shop,
                     defaults={'role': role})
-            for number in range(1, 9):
-                DiningTable.objects.get_or_create(restaurant=shop, number=number)
+            for number, seats in enumerate((2, 2, 4, 4, 4, 4, 6, 8), 1):
+                DiningTable.objects.get_or_create(restaurant=shop, number=number, defaults={'seats': seats})
             for category_name, dish, price, veg, stock_name in dishes:
                 category, _ = Category.objects.get_or_create(restaurant=shop, name=category_name)
                 item, _ = MenuItem.objects.get_or_create(

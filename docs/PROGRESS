@@ -3,7 +3,7 @@ RESTO FLOW - PROGRESS (cumulative), 28 December 2026
 COMPLETED PARTS: 1 (Foundation), 2 (Data), 3 (Permissions),
   4 (Login and Google; real Google login tried and working),
   5 (Owner menu management, checked working in the browser),
-  6 (Customer ordering)
+  6 (Customer ordering), 7 (Order engine and tracking)
 AFTER PART 4 (login update, files delivered; check they are copied):
   "/" opens login; one login page for site and /admin; username or
   email login; new design in css/login.css.
@@ -41,9 +41,26 @@ DECISIONS
 - Customer pages are in myapp/customer.py; order creation is in
   services/orders.py (use it for waiter orders too). Cart is kept
   in the session, one per restaurant. No payment yet (Part 10).
+- Part 7: all status changes go through services/orders.move_order
+  (never set order.status directly). Kitchen and waiter screens use
+  POST /r/<slug>/api/order/<number>/status/ (status, reason).
+- OrderStatusLog has a "reason" field (migration 0002).
+- Order API is in myapp/api.py; receipt PDF in services/receipt.py
+  (reportlab). The receipt downloads once after ordering.
+- Checkout draws a table map (static/js/checkout.js). Occupied,
+  reserved and too-small tables cannot be chosen. A customer may
+  order again for their own table.
+- An address typed without "Delivery" is now refused, not deleted.
+- Order.address: the typed address for delivery; the restaurant
+  name for dine-in and takeaway (migration 0003 fills old orders).
+- A served table stays OCCUPIED until the order is paid (Part 10).
+  Until then, free it in /admin > Dining tables.
+- ETA is a simple estimate (20 minutes from receipt).
+- Status is read-only in /admin; use "Move to next step"/"Reject".
 
 PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
-  Pillow 12.0.0, django-allauth[socialaccount] 65.18.0
+  Pillow 12.0.0, django-allauth[socialaccount] 65.18.0,
+  reportlab 5.1.0
 
-TESTS: python manage.py test myapp  (20 expected)
-NEXT STEP: Part 7 (Order engine and tracking)
+TESTS: python manage.py test myapp  (30 expected)
+NEXT STEP: Part 8 (Kitchen Display)

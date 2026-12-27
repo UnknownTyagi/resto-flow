@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/customer.css' %}">
+<section class="sheet sheet--wide" id="track"
+         data-url="{% url 'order_status' restaurant.slug order.number %}?{{ query }}"
+         data-status="{{ order.status }}">
+    <div class="track__head">
+        <div>
+            <h1 class="m-text-3">Order RF{{ order.number }}</h1>
+            <p class="m-text-8">Placed on {{ order.created|date:'d M Y, g:i A' }}</p>
+        </div>
+        <p class="eta" id="eta" {% if not progress.eta %}hidden{% endif %}>Estimated time
+            <strong>{{ progress.eta|date:'g:i A' }}</strong></p>
+    </div>
+    <p class="stopped" id="stopped" role="status"
+       {% if order.status !='REJECTED' and order.status !='CANCELLED' %}hidden{% endif %}>
+        Order {{ progress.label|lower }}. {{ progress.reason }}</p>
+    <ol class="steps">{% for s in progress.steps %}
+        <li data-step="{{ s.key }}" class="{% if s.done %}done{% endif %}{% if s.current %} current{% endif %}">
+            <span class="steps__dot">{{ forloop.counter }}</span>{{ s.label }}
+            <small>{{ s.time|date:'g:i A'|default:'–' }}</small></li>
+        {% endfor %}
+    </ol>
+    <h2>Order items</h2>
+    <ul>{% for i in order.items.all %}
+        <li class="line"><span>{{ i.name_snapshot }} × {{ i.qty }}</span><span>{{ restaurant.currency }} {{ i.price_snapshot }} each</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% include 'customer/totals.html' with subtotal=order.subtotal tax=order.tax total=order.total %}
+    {% if order.table %}<p>Table {{ order.table.number }}</p>{% endif %}
+    {% if order.address %}<p>Address: {{ order.address }}</p>{% endif %}
+    <a class="m-link" href="{% url 'receipt' restaurant.slug order.number %}?{{ query }}">Download receipt (PDF)</a>
+    {% if can_cancel %}
+    <form method="post" action="{% url 'cancel' restaurant.slug order.number %}" id="cancel">{% csrf_token %}
+        <button class="m-btn-2"><span class="m-btn-2__label">Cancel order</span></button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/poll.js' %}"></script>{% endblock %}

@@ -361,6 +361,9 @@ If a part is too big for one chat, split it (9A, 9B) and write that
 in PROGRESS.txt.
 
 
+ADDED AFTER PART 6 (done in Part 7): PDF receipt that downloads
+when an order is placed; visual table map at checkout.
+
 --------------------------------------------------------------------
 11. PROGRESS.txt FORMAT (Claude writes this at the end of each part)
 --------------------------------------------------------------------

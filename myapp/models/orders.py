@@ -77,4 +77,5 @@ class OrderStatusLog(models.Model):
     order = models.ForeignKey(Order, models.CASCADE, related_name='logs')
     status = models.CharField(max_length=10, choices=Status)
     user = models.ForeignKey(User, models.SET_NULL, null=True, blank=True)
+    reason = models.CharField(max_length=200, blank=True)
     time = models.DateTimeField(auto_now_add=True)

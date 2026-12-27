@@ -1,7 +1,7 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import include, path
 
-from . import customer, owner_menu, views
+from . import api, customer, owner_menu, views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -14,6 +14,13 @@ urlpatterns = [
     path('r/<slug:slug>/cart/', customer.cart_change, name='cart_change'),
     path('r/<slug:slug>/checkout/', customer.checkout, name='checkout'),
     path('r/<slug:slug>/order/<int:number>/', customer.order_done, name='order_done'),
+    path('r/<slug:slug>/order/<int:number>/receipt.pdf', customer.receipt, name='receipt'),
+    path('r/<slug:slug>/order/<int:number>/track/', customer.track, name='track'),
+    path('r/<slug:slug>/order/<int:number>/cancel/', customer.cancel, name='cancel'),
+    path('r/<slug:slug>/track/', customer.track_search, name='track_search'),
+    path('r/<slug:slug>/orders/', customer.history, name='history'),
+    path('r/<slug:slug>/api/order/<int:number>/', api.order_status, name='order_status'),
+    path('r/<slug:slug>/api/order/<int:number>/status/', api.change_status, name='change_status'),
     path('r/<slug:slug>/contact/', customer.contact, name='contact'),
     path('r/<slug:slug>/owner/', views.owner, name='owner'),
     path('r/<slug:slug>/waiter/', views.waiter, name='waiter'),

@@ -2,6 +2,12 @@
     <a class="topbar__brand" href="{% url 'home' %}">Resto Flow</a>
     <nav class="topbar__links" aria-label="Main">
         <a class="m-link" href="{% url 'restaurants' %}">Restaurants</a>
+        {% if restaurant %}
+        <a class="m-link" href="{% url 'restaurant' restaurant.slug %}">Menu</a>
+        <a class="m-link" href="{% url 'track_search' restaurant.slug %}">Track order</a>
+        <a class="m-link" href="{% url 'history' restaurant.slug %}">My orders</a>
+        <a class="m-link" href="{% url 'contact' restaurant.slug %}">Contact</a>
+        {% endif %}
         {% if user.is_authenticated %}
         <span>{{ user.email|default:user.username }}</span>
         <a class="m-link" href="{% url 'go' %}">My page</a>
