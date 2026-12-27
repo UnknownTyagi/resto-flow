@@ -3,6 +3,7 @@
 <div class="staff">
     <aside class="sidebar m-surface-4">
         <p class="topbar__brand">{{ request.restaurant.name }}</p>
+        <p>{{ user.email|default:user.username }}</p>
         {% if request.role == 'OWNER' %}
         <nav aria-label="Owner">
             <a href="{% url 'owner' request.restaurant.slug %}">Dashboard</a>

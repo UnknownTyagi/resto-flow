@@ -1,8 +1,8 @@
-RESTO FLOW - PROGRESS (cumulative), 27 December 2026
+RESTO FLOW - PROGRESS (cumulative), 28 December 2026
 
 COMPLETED PARTS: 1 (Foundation), 2 (Data), 3 (Permissions),
   4 (Login and Google; real Google login tried and working),
-  5 (Owner menu management)
+  5 (Owner menu management, checked working in the browser)
 AFTER PART 4 (login update, files delivered; check they are copied):
   "/" opens login; one login page for site and /admin; username or
   email login; new design in css/login.css.
@@ -27,6 +27,16 @@ DECISIONS
 - Demo users: customer01, owner01/02, waiter01/02, chef01/02.
   Owner01 (capital O) is the superuser.
 - Staff pages are simple lists until Parts 5-12.
+- Google always asks which account: 'AUTH_PARAMS':
+  {'prompt': 'select_account'} in SOCIALACCOUNT_PROVIDERS.
+- Logged-in email (or username) is shown in the navbar and in the
+  staff sidebar.
+- Staff invite "accepted" stays on after use. The role lives in
+  Membership; to change a role, edit Membership in /admin.
+- Customers log in with Google (any Gmail without a membership).
+- fix_tags.py (next to manage.py) repairs damaged template tags.
+- Code is on GitHub: UnknownTyagi/resto-flow. Commit and push after
+  every part. Never commit .env or Google key files.
 
 PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
   Pillow 12.0.0, django-allauth[socialaccount] 65.18.0

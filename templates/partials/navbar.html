@@ -3,6 +3,7 @@
     <nav class="topbar__links" aria-label="Main">
         <a class="m-link" href="{% url 'restaurants' %}">Restaurants</a>
         {% if user.is_authenticated %}
+        <span>{{ user.email|default:user.username }}</span>
         <a class="m-link" href="{% url 'go' %}">My page</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}
             <button class="linkbtn">Log out</button>

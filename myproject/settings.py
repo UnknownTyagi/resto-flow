@@ -97,6 +97,7 @@ SOCIALACCOUNT_PROVIDERS = {'google': {
     'APPS': [{'client_id': GOOGLE_CLIENT_ID,
               'secret': os.getenv('GOOGLE_CLIENT_SECRET', '')}],
     'SCOPE': ['profile', 'email'],
+    'AUTH_PARAMS': {'prompt': 'select_account'},
 }}
 ACCOUNT_ADAPTER = 'myapp.adapters.AccountAdapter'
 SOCIALACCOUNT_ADAPTER = 'myapp.adapters.GoogleAdapter'

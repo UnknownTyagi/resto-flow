@@ -142,7 +142,9 @@ the right, stacked on phones.
 - ONE login page for the site and /admin. Superuser goes to /admin.
 - Manual login takes username OR email, with this site's password
   (never the Gmail password).
-- "Continue with Google" button below the form.
+- "Continue with Google" button below the form. It always asks which
+  Google account to use (prompt=select_account).
+- Show who is logged in (email or username) in navbar and sidebar.
 
 - Library: django-allauth with the social account extra
   (pip install "django-allauth[socialaccount]").
