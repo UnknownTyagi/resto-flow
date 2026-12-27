@@ -5,7 +5,7 @@
 <section class="sheet">
     <h1 class="m-text-3">Order RF{{ order.number }} placed</h1>
     <p>{{ order.restaurant.name }} has received your order. Total: {{ order.restaurant.currency }} {{ order.total }}</p>
-    {% if order.table %}<p>Table {{ order.table.number }}</p>{% endif %}
+    {% with numbers=order.table_numbers %}{% if numbers %}<p>Table {{ numbers }}</p>{% endif %}{% endwith %}
     {% if order.address %}<p>Address: {{ order.address }}</p>{% endif %}
     <ul>{% for i in order.items.all %}
         <li class="line"><span>{{ i.name_snapshot }}</span><span>× {{ i.qty }}</span></li>

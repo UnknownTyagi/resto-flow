@@ -82,37 +82,38 @@ class CheckoutForm(forms.Form):
     order_type = forms.ChoiceField(choices=[
         ('DINE_IN', 'Dine in'), ('TAKEAWAY', 'Takeaway'), ('DELIVERY', 'Delivery')])
     pax = forms.IntegerField(min_value=1, max_value=20, initial=1, label='People')
-    table = forms.ModelChoiceField(DiningTable.objects.none(), required=False, widget=forms.RadioSelect)
+    tables = forms.ModelMultipleChoiceField(DiningTable.objects.none(), required=False,
+                                            widget=forms.CheckboxSelectMultiple)
     address = forms.CharField(max_length=200, required=False, label='Delivery address')
     note = forms.CharField(max_length=200, required=False, label='Note for the kitchen')
 
     def __init__(self, restaurant, user, data=None):
         super().__init__(data)
         self.mine = my_tables(restaurant, user)
-        self.fields['table'].queryset = DiningTable.objects.filter(restaurant=restaurant).order_by('number')
+        self.fields['tables'].queryset = DiningTable.objects.filter(restaurant=restaurant).order_by('number')
 
     def floor(self):
         """The tables, ready to be drawn on the checkout page."""
-        chosen = str(self['table'].value() or '')
-        for t in self.fields['table'].queryset:
+        chosen = {str(v) for v in self['tables'].value() or []}
+        for t in self.fields['tables'].queryset:
             state = 'mine' if t.pk in self.mine else t.status.lower()
             yield {'table': t, 'state': state, 'free': state in ('available', 'mine'),
-                   'checked': str(t.pk) == chosen,
+                   'checked': str(t.pk) in chosen,
                    'top': range((t.seats + 1) // 2), 'bottom': range(t.seats // 2)}
 
     def clean(self):
         data = super().clean()
         kind = data.get('order_type')
         if kind == 'DINE_IN':
-            table = data.get('table')
-            if not table:
-                self.add_error('table', 'Choose your table.')
+            tables = data.get('tables')
+            if not tables:
+                self.add_error('tables', 'Choose your table.')
             else:
-                problem = table_problem(table, data.get('pax') or 1, self.mine)
+                problem = table_problem(tables, data.get('pax') or 1, self.mine)
                 if problem:
-                    self.add_error('table', problem)
+                    self.add_error('tables', problem)
         else:
-            data['table'] = None
+            data['tables'] = []
         if kind == 'DELIVERY' and not data.get('address'):
             self.add_error('address', 'Enter the delivery address.')
         if kind and kind != 'DELIVERY' and data.get('address'):

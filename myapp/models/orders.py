@@ -24,11 +24,10 @@ def money():
 
 
 class Order(TenantModel):
-    same_restaurant = ('table',)
     number = models.PositiveIntegerField()
     channel = models.CharField(max_length=10, choices=Channel, default=Channel.ONLINE)
     order_type = models.CharField(max_length=10, choices=OrderType, default=OrderType.DINE_IN)
-    table = models.ForeignKey('myapp.DiningTable', models.PROTECT, null=True, blank=True)
+    tables = models.ManyToManyField('myapp.DiningTable', blank=True, related_name='orders')
     pax = models.PositiveIntegerField(default=1)
     customer = models.ForeignKey(User, models.SET_NULL, null=True, blank=True, related_name='orders')
     waiter = models.ForeignKey(User, models.SET_NULL, null=True, blank=True, related_name='served_orders')
@@ -55,6 +54,10 @@ class Order(TenantModel):
             if user_id and not Membership.objects.filter(
                     user_id=user_id, restaurant_id=self.restaurant_id, role=role).exists():
                 raise ValidationError({field: 'Not this role in this restaurant.'})
+
+    def table_numbers(self):
+        """'3' or '3, 4' for the tables of this order."""
+        return ', '.join(str(t.number) for t in self.tables.order_by('number'))
 
     def __str__(self):
         return f'RF{self.number} ({self.restaurant})'

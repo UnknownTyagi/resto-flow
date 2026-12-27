@@ -14,18 +14,19 @@
         <p>{{ form.order_type.label_tag }} {{ form.order_type }} {{ form.order_type.errors }}</p>
         <p>{{ form.pax.label_tag }} {{ form.pax }} {{ form.pax.errors }}</p>
         <fieldset class="floor" data-show="DINE_IN">
-            <legend>Choose your table</legend>
-            {{ form.table.errors }}
+            <legend>Choose your table (pick more than one for a big group)</legend>
+            {{ form.tables.errors }}
             <p class="floor__key">
                 <span class="key key--available">Available</span>
                 <span class="key key--chosen">Your choice</span>
                 <span class="key key--occupied">Occupied</span>
                 <span class="key key--reserved">Reserved</span>
             </p>
+            <p id="seats" aria-live="polite"></p>
             <div class="floor__plan">
                 {% for t in form.floor %}
                 <label class="seat seat--{{ t.state }}">
-                    <input type="radio" name="table" value="{{ t.table.pk }}" data-seats="{{ t.table.seats }}"
+                    <input type="checkbox" name="tables" value="{{ t.table.pk }}" data-seats="{{ t.table.seats }}"
                            {% if t.checked %}checked{% endif %} {% if not t.free %}disabled data-taken{% endif %}>
                     <span class="seat__chairs">{% for c in t.top %}<i></i>{% endfor %}</span>
                     <span class="seat__top"><strong>T{{ t.table.number }}</strong>

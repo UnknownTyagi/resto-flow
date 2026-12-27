@@ -53,6 +53,8 @@ DECISIONS
 - An address typed without "Delivery" is now refused, not deleted.
 - Order.address: the typed address for delivery; the restaurant
   name for dine-in and takeaway (migration 0003 fills old orders).
+- Order.tables is many-to-many (migration 0004); use
+  order.table_numbers() to show them. Read-only in /admin.
 - A served table stays OCCUPIED until the order is paid (Part 10).
   Until then, free it in /admin > Dining tables.
 - ETA is a simple estimate (20 minutes from receipt).
@@ -62,5 +64,6 @@ PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
   Pillow 12.0.0, django-allauth[socialaccount] 65.18.0,
   reportlab 5.1.0
 
-TESTS: python manage.py test myapp  (30 expected)
+TESTS: python manage.py test myapp  (31 expected)
+PLANNED CHANGES: see "CHANGES TO LATER PARTS" in ROADMAP.txt
 NEXT STEP: Part 8 (Kitchen Display)

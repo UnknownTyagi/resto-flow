@@ -42,12 +42,18 @@ class LogInline(ReadOnlyInline):
 
 @admin.register(Order)
 class OrderAdmin(ModelAdmin):
-    list_display = ('__str__', 'order_type', 'table', 'address', 'status', 'total', 'created')
+    list_display = ('__str__', 'order_type', 'table_list', 'address', 'status', 'total', 'created')
     list_filter = ('restaurant', 'status', 'order_type')
     search_fields = ('number', 'address', 'customer__username', 'customer__email')
-    readonly_fields = ('status', 'created')  # status changes only through the buttons below
+    # status changes only through the buttons below; tables are chosen at checkout
+    exclude = ('tables',)
+    readonly_fields = ('status', 'table_list', 'created')
     inlines = [ItemInline, LogInline]
     actions = ['next_step', 'reject']
+
+    @admin.display(description='Tables')
+    def table_list(self, order):
+        return order.table_numbers() or '-'
 
     def move(self, request, queryset, pick, reason=''):
         for order in queryset:
@@ -72,11 +78,32 @@ class DiningTableAdmin(ModelAdmin):
     list_filter = ('restaurant', 'status')
 
 
-for model in apps.get_app_config('myapp').get_models():
-    if admin.site.is_registered(model):
-        continue
+@admin.register(OrderStatusLog)
+class OrderStatusLogAdmin(ModelAdmin):
+    """History only. To change a status, use the actions on the Orders page."""
+    list_display = ('order', 'status', 'user', 'time')
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+def basic_admin(model) -> type[ModelAdmin]:
+    """A simple admin page for a model that needs nothing special."""
     has_restaurant = any(f.name == 'restaurant' for f in model._meta.fields)
-    admin.site.register(model, type(f'{model.__name__}Admin', (ModelAdmin,), {
-        'list_display': ('__str__', 'restaurant') if has_restaurant else ('__str__',),
-        'list_filter': ('restaurant',) if has_restaurant else (),
-    }))
+
+    class BasicAdmin(ModelAdmin):
+        list_display = ('__str__', 'restaurant') if has_restaurant else ('__str__',)
+        list_filter = ('restaurant',) if has_restaurant else ()
+
+    return BasicAdmin
+
+
+for item in apps.get_app_config('myapp').get_models():
+    if not admin.site.is_registered(item):
+        admin.site.register(item, basic_admin(item))

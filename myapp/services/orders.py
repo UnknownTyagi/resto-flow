@@ -46,16 +46,21 @@ def cart_lines(restaurant, cart):
 
 def my_tables(restaurant, user):
     """Tables where this customer already has a running order."""
-    return set(Order.objects.filter(restaurant=restaurant, customer=user, table__isnull=False)
-               .exclude(status__in=FINISHED).values_list('table_id', flat=True))
+    return set(Order.objects.filter(restaurant=restaurant, customer=user, tables__isnull=False)
+               .exclude(status__in=FINISHED).values_list('tables', flat=True))
 
 
-def table_problem(table, pax, mine):
-    """Why this table cannot be taken, or '' if it can."""
-    if table.pk not in mine and table.status != DiningTable.Status.AVAILABLE:
-        return f'Table {table.number} is {table.status.lower()}. Choose another one.'
-    if table.seats < pax:
-        return f'Table {table.number} has only {table.seats} seats.'
+def table_problem(tables, pax, mine):
+    """Why these tables cannot be taken together, or '' if they can."""
+    for table in tables:
+        if table.pk not in mine and table.status != DiningTable.Status.AVAILABLE:
+            return f'Table {table.number} is {table.status.lower()}. Choose another one.'
+    seats = sum(t.seats for t in tables)
+    if seats < pax:
+        return f'These tables have {seats} seats for {pax} people. Choose more tables.'
+    for table in tables:
+        if table.pk not in mine and seats - table.seats >= pax:
+            return f'You do not need table {table.number}. Please leave it for others.'
     return ''
 
 
@@ -65,9 +70,13 @@ def place_order(restaurant, user, cart, **details):
     lines = cart_lines(restaurant, cart)
     if not lines or len(lines) != len(cart) or any(not d.is_available for d, _ in lines):
         raise ValueError('Your cart is empty or a dish is no longer available.')
-    if details.get('table'):
-        table = DiningTable.objects.get(pk=details['table'].pk, restaurant=restaurant)
-        problem = table_problem(table, details.get('pax', 1), my_tables(restaurant, user))
+    # read the tables again inside the lock, and only from this restaurant
+    chosen = details.pop('tables', None) or []
+    tables = list(DiningTable.objects.filter(restaurant=restaurant, pk__in=[t.pk for t in chosen]))
+    if chosen:
+        if len(tables) != len(chosen):
+            raise TableTaken('Choose tables of this restaurant only.')
+        problem = table_problem(tables, details.get('pax', 1), my_tables(restaurant, user))
         if problem:
             raise TableTaken(problem)
     if details.get('order_type', 'DINE_IN') != 'DELIVERY':
@@ -80,14 +89,16 @@ def place_order(restaurant, user, cart, **details):
         OrderItem(order=order, menu_item=d, name_snapshot=d.name, price_snapshot=d.price, qty=q)
         for d, q in lines])
     OrderStatusLog.objects.create(order=order, status=order.status, user=user)
-    if order.table_id:
-        DiningTable.objects.filter(pk=order.table_id).update(status=DiningTable.Status.OCCUPIED)
+    if tables:
+        order.tables.set(tables)
+        DiningTable.objects.filter(pk__in=[t.pk for t in tables]).update(status=DiningTable.Status.OCCUPIED)
     return order
 
 
 def free_table(order):
-    if order.table_id and not Order.objects.filter(table_id=order.table_id).exclude(status__in=FINISHED).exists():
-        DiningTable.objects.filter(pk=order.table_id).update(status=DiningTable.Status.AVAILABLE)
+    for table in order.tables.all():
+        if not table.orders.exclude(status__in=FINISHED).exists():
+            DiningTable.objects.filter(pk=table.pk).update(status=DiningTable.Status.AVAILABLE)
 
 
 @transaction.atomic

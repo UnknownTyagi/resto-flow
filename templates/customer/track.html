@@ -14,7 +14,7 @@
             <strong>{{ progress.eta|date:'g:i A' }}</strong></p>
     </div>
     <p class="stopped" id="stopped" role="status"
-       {% if order.status !='REJECTED' and order.status !='CANCELLED' %}hidden{% endif %}>
+       {% if order.status != 'REJECTED' and order.status != 'CANCELLED' %}hidden{% endif %}>
         Order {{ progress.label|lower }}. {{ progress.reason }}</p>
     <ol class="steps">{% for s in progress.steps %}
         <li data-step="{{ s.key }}" class="{% if s.done %}done{% endif %}{% if s.current %} current{% endif %}">
@@ -29,7 +29,7 @@
         {% endfor %}
     </ul>
     {% include 'customer/totals.html' with subtotal=order.subtotal tax=order.tax total=order.total %}
-    {% if order.table %}<p>Table {{ order.table.number }}</p>{% endif %}
+    {% with numbers=order.table_numbers %}{% if numbers %}<p>Table {{ numbers }}</p>{% endif %}{% endwith %}
     {% if order.address %}<p>Address: {{ order.address }}</p>{% endif %}
     <a class="m-link" href="{% url 'receipt' restaurant.slug order.number %}?{{ query }}">Download receipt (PDF)</a>
     {% if can_cancel %}

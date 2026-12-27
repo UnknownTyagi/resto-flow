@@ -186,7 +186,7 @@ Inventory     : Ingredient(unit, stock, low_limit),
                 RecipeLine(menu_item, ingredient, qty),
                 StockMovement
 Orders        : Order(number, channel ONLINE/WAITER, type DINE_IN/
-                TAKEAWAY/DELIVERY, table, pax, customer, waiter, chef,
+                TAKEAWAY/DELIVERY, tables (many), pax, customer, waiter, chef,
                 status, payment_status, address, note, subtotal,
                 discount, tax, total, tracking_token, timestamps),
                 OrderItem(menu_item, name_snapshot, price_snapshot,
@@ -215,8 +215,10 @@ Order status:
   (The mockup totals do not all add up; do not copy its numbers.)
 - Stock is deducted once, when the order is SERVED.
 - Low stock (stock <= low_limit) alerts the owner.
-- Table becomes OCCUPIED on a dine-in order, AVAILABLE when all its
-  orders are closed, rejected or cancelled.
+- A dine-in order may take several tables (a big group). Together
+  they need enough seats, with no table more than needed. Each
+  becomes OCCUPIED, and AVAILABLE when all its orders are closed,
+  rejected or cancelled.
 - Waiter and chef are auto-assigned (least busy) if nobody is set.
 
 
@@ -362,7 +364,27 @@ in PROGRESS.txt.
 
 
 ADDED AFTER PART 6 (done in Part 7): PDF receipt that downloads
-when an order is placed; visual table map at checkout.
+when an order is placed; visual table map at checkout; delivery
+address only for delivery (else the restaurant name); several
+tables for one order.
+
+CHANGES TO LATER PARTS
+- Part 8: the order card shows all tables of the order.
+- Part 9: take order and move table work with several tables.
+- Part 10: the PDF bill downloads only after the restaurant
+  accepts the order AND it is paid. Remove the automatic
+  download that happens when the order is placed.
+- Part 11: limit cart quantity by available stock, replacing
+  the fixed limit of 20. Kitchen staff get a page showing the
+  raw materials of their restaurant (stock and low limit, no
+  editing) with a "report low / finished" button that alerts
+  the owner.
+
+PART 14 - UI upgrade
+ Build: redesign the look of all pages (customer, waiter, kitchen,
+   owner, login), following docs/reference/All_Pages.png for layout.
+ Done when: all pages share one style, work on phones, and all
+   tests still pass.
 
 --------------------------------------------------------------------
 11. PROGRESS.txt FORMAT (Claude writes this at the end of each part)

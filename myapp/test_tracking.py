@@ -23,7 +23,7 @@ class TrackingTests(TestCase):
         self.client.force_login(user or self.user)
         dish = MenuItem.objects.get(restaurant__slug='one')
         self.client.post(reverse('cart_change', args=['one']), {'dish': dish.pk})
-        data = {'order_type': 'DINE_IN', 'pax': 2, 'table': self.table.pk, **data}
+        data = {'order_type': 'DINE_IN', 'pax': 2, 'tables': [self.table.pk], **data}
         return self.client.post(reverse('checkout', args=['one']), data)
 
     def status(self, user, value, **data):
@@ -46,7 +46,7 @@ class TrackingTests(TestCase):
         self.assertEqual(Order.objects.count(), 2)
 
     def test_other_restaurant_table_is_refused(self):
-        self.place(table=DiningTable.objects.get(restaurant__slug='two').pk)
+        self.place(tables=[DiningTable.objects.get(restaurant__slug='two').pk])
         self.assertFalse(Order.objects.exists())
 
     def test_only_allowed_moves_by_allowed_roles(self):
@@ -116,3 +116,17 @@ class TrackingTests(TestCase):
         self.place()
         self.place(order_type='TAKEAWAY')
         self.assertEqual(list(Order.objects.values_list('address', flat=True)), ['one', 'one'])
+
+    def test_big_group_takes_several_tables(self):
+        shop = self.table.restaurant
+        second = DiningTable.objects.create(restaurant=shop, number=2, seats=4)
+        third = DiningTable.objects.create(restaurant=shop, number=3, seats=4)
+        both = [self.table.pk, second.pk]
+        self.place(pax=7)  # one table is not enough
+        self.place(pax=7, tables=both + [third.pk])  # one table too many
+        self.assertFalse(Order.objects.exists())
+        self.place(pax=7, tables=both)
+        self.assertEqual(Order.objects.get().table_numbers(), '1, 2')
+        self.assertEqual(DiningTable.objects.filter(restaurant=shop, status='OCCUPIED').count(), 2)
+        self.client.post(reverse('cancel', args=['one', 201]))
+        self.assertFalse(DiningTable.objects.filter(status='OCCUPIED').exists())

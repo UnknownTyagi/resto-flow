@@ -17,8 +17,8 @@ def receipt_pdf(order):
     info = [f'Order RF{order.number}',
             f'Placed: {timezone.localtime(order.created):%d %b %Y, %I:%M %p}',
             f'Type: {order.order_type.replace("_", " ").title()}']
-    if order.table:
-        info.append(f'Table: {order.table.number} ({order.pax} people)')
+    if order.table_numbers():
+        info.append(f'Table: {order.table_numbers()} ({order.pax} people)')
     if order.address:
         info.append(f'Address: {order.address}')
     if order.note:
