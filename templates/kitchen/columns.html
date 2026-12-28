@@ -18,16 +18,14 @@
             </ul>
             {% if card.others %}<p class="ticket__meta">+ {{ card.others }} item(s) at other stations</p>{% endif %}
             {% if card.order.note %}<p class="ticket__note">Note: {{ card.order.note }}</p>{% endif %}
-            <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{%
-                csrf_token %}
+            <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{% csrf_token %}
                 <input type="hidden" name="status" value="{{ column.next }}">
                 <button class="ticket__go">{{ column.button }}</button>
             </form>
             {% if column.status == 'RECEIVED' %}
             <details>
                 <summary>Reject</summary>
-                <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{%
-                    csrf_token %}
+                <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{% csrf_token %}
                     <input type="hidden" name="status" value="REJECTED">
                     <input name="reason" placeholder="Reason" aria-label="Reason" maxlength="200" required>
                     <button class="ticket__reject">Reject order</button>

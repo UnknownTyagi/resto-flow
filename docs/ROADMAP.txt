@@ -368,6 +368,12 @@ when an order is placed; visual table map at checkout; delivery
 address only for delivery (else the restaurant name); several
 tables for one order.
 
+DEPLOYMENT (added early, after Part 8): the site is hosted on
+Render (free) from GitHub. Details are in PROGRESS.txt. Every
+later part must keep it working: add new packages to
+requirements.txt, keep secrets in environment variables, commit
+migrations, and never rely on files saved at run time staying.
+
 CHANGES TO LATER PARTS
 - Part 8: the order card shows all tables of the order.
 - Part 9: take order and move table work with several tables.

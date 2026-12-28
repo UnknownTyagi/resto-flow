@@ -7,15 +7,14 @@
     <header class="kds__head">
         <h1 class="m-text-7">{{ request.restaurant.name }} · Kitchen</h1>
         <nav class="kds__chips" aria-label="Your restaurants">
-            {% for name, url, active in request.switcher %}{% if not active %}<a href="{{ url }}">Go to {{ name }}</a>{%
-            endif %}{% endfor %}
+            {% for name, url, active in request.switcher %}{% if not active %}<a href="{{ url }}">Go to {{ name }}</a>{% endif %}{% endfor %}
         </nav>
         <form class="kds__station">
             <label>Station
                 <select name="station">
                     <option value="">All stations</option>
                     {% for s in stations %}
-                    <option value="{{ s }}" {% if s== station %}selected{% endif %}>{{ s }}</option>
+                    <option value="{{ s }}" {% if s == station %}selected{% endif %}>{{ s }}</option>
                     {% endfor %}
                 </select>
             </label>
