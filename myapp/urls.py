@@ -1,7 +1,7 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import include, path
 
-from . import api, customer, owner_menu, views
+from . import api, customer, kitchen, owner_menu, views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -24,7 +24,9 @@ urlpatterns = [
     path('r/<slug:slug>/contact/', customer.contact, name='contact'),
     path('r/<slug:slug>/owner/', views.owner, name='owner'),
     path('r/<slug:slug>/waiter/', views.waiter, name='waiter'),
-    path('r/<slug:slug>/kitchen/', views.kitchen, name='kitchen'),
+    path('r/<slug:slug>/kitchen/', kitchen.kitchen, name='kitchen'),
+    path('r/<slug:slug>/kitchen/data/', kitchen.kitchen_data, name='kitchen_data'),
+    path('r/<slug:slug>/kitchen/dish/<int:pk>/', kitchen.sold_out, name='sold_out'),
     path('r/<slug:slug>/owner/menu/', owner_menu.menu, name='menu'),
     path('r/<slug:slug>/owner/dish/add/', owner_menu.dish, name='dish_add'),
     path('r/<slug:slug>/owner/dish/<int:pk>/', owner_menu.dish, name='dish_edit'),

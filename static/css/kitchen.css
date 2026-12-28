@@ -1,0 +1,147 @@
+/* Part 8: Kitchen Display */
+[hidden] {
+    display: none !important;
+}
+
+.kds {
+    display: grid;
+    gap: 18px;
+    padding: 20px var(--space-1);
+}
+
+.kds__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.kds__head h1 {
+    margin-right: auto;
+}
+
+.kds__station {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kds__station select {
+    min-height: 38px;
+    margin-left: 6px;
+}
+
+.kds__error {
+    padding: 10px 14px;
+    border: 1px solid var(--color-7);
+    color: var(--color-7);
+}
+
+.kds__columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.kds__column {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    background: var(--color-3);
+    border-top: 3px solid var(--color-2);
+}
+
+.kds__column h2 {
+    font-size: 17px;
+}
+
+.kds__column--ready {
+    border-top-color: var(--color-ok);
+}
+
+.kds__column--received {
+    border-top-color: var(--color-7);
+}
+
+.ticket {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    background: var(--color-1);
+    border: 1px solid var(--color-4);
+}
+
+.ticket header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.ticket__meta {
+    font-size: 13px;
+    color: var(--color-8);
+}
+
+.ticket__note {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ticket--late {
+    border: 2px solid var(--color-7);
+}
+
+.ticket--late .ticket__timer {
+    color: var(--color-7);
+    font-weight: 500;
+}
+
+.ticket button {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    background: var(--color-2);
+    color: var(--color-1);
+}
+
+.ticket button:disabled {
+    opacity: .5;
+}
+
+.ticket input[name="reason"] {
+    width: 100%;
+    min-height: 40px;
+    margin: 8px 0;
+    padding: 0 10px;
+    border: 1px solid var(--color-4);
+}
+
+.ticket .ticket__reject {
+    background: var(--color-7);
+}
+
+.ticket summary, .kds__dishes summary {
+    cursor: pointer;
+}
+
+.kds__dishes li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 520px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-4);
+}
+
+@media (max-width: 1000px) {
+    .kds__columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .kds__columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

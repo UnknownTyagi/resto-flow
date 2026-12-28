@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/kitchen.css' %}">
+<div class="kds" id="kds" data-url="{% url 'kitchen_data' request.restaurant.slug %}?{{ query }}"
+     data-late="{{ late }}">
+    <header class="kds__head">
+        <h1 class="m-text-7">{{ request.restaurant.name }} · Kitchen</h1>
+        <nav class="kds__chips" aria-label="Your restaurants">
+            {% for name, url, active in request.switcher %}{% if not active %}<a href="{{ url }}">Go to {{ name }}</a>{%
+            endif %}{% endfor %}
+        </nav>
+        <form class="kds__station">
+            <label>Station
+                <select name="station">
+                    <option value="">All stations</option>
+                    {% for s in stations %}
+                    <option value="{{ s }}" {% if s== station %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="m-btn-2"><span class="m-btn-2__label">Show</span></button>
+        </form>
+        <button class="m-btn-2" type="button" id="sound"><span class="m-btn-2__label">Turn sound on</span></button>
+    </header>
+    <p class="kds__error" id="error" role="alert" hidden></p>
+    <div id="board">{% include 'kitchen/columns.html' %}</div>
+    <details class="kds__dishes">
+        <summary>Mark dishes sold out</summary>
+        <ul>{% for d in dishes %}
+            <li>
+                <span>{{ d.name }}{% if not d.is_available %} · <strong>Sold out</strong>{% endif %}</span>
+                <form method="post" action="{% url 'sold_out' request.restaurant.slug d.pk %}">{% csrf_token %}
+                    <input type="hidden" name="station" value="{{ station }}">
+                    <button class="m-btn-2"><span class="m-btn-2__label">{% if d.is_available %}Mark sold out{% else %}Available again{% endif %}</span>
+                    </button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </details>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/kitchen.js' %}"></script>{% endblock %}

@@ -56,9 +56,3 @@ def waiter(request):
     rows = [f'Table {t.number} - {t.get_status_display()}'
             for t in DiningTable.objects.filter(restaurant=request.restaurant).order_by('number')]
     return dashboard(request, 'Waiter', 'Tables', rows)
-
-
-@restaurant_required(Role.KITCHEN)
-def kitchen(request):
-    rows = [f'{d.name} - {d.station}' for d in MenuItem.objects.filter(restaurant=request.restaurant)]
-    return dashboard(request, 'Kitchen', 'Dishes by station', rows)

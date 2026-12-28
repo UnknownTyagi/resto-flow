@@ -207,7 +207,7 @@ Order status:
   RECEIVED -> REJECTED (staff, with reason) or CANCELLED (customer)
 - Only allowed moves are possible; each move is logged with time/user.
 - Accept: waiter or kitchen.  Preparing/Ready: kitchen.
-  Served: waiter (for takeaway/delivery this means handed over).
+  Served: waiter or kitchen (for takeaway/delivery: handed over).
 - Payment status is separate: UNPAID, PENDING, PAID, FAILED.
   An order is CLOSED only when it is both SERVED and PAID.
 - Server calculates all money with Decimal. Never trust browser
@@ -375,10 +375,7 @@ CHANGES TO LATER PARTS
   accepts the order AND it is paid. Remove the automatic
   download that happens when the order is placed.
 - Part 11: limit cart quantity by available stock, replacing
-  the fixed limit of 20. Kitchen staff get a page showing the
-  raw materials of their restaurant (stock and low limit, no
-  editing) with a "report low / finished" button that alerts
-  the owner.
+  the fixed limit of 20.
 
 PART 14 - UI upgrade
  Build: redesign the look of all pages (customer, waiter, kitchen,

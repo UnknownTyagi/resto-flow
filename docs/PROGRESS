@@ -3,7 +3,7 @@ RESTO FLOW - PROGRESS (cumulative), 28 December 2026
 COMPLETED PARTS: 1 (Foundation), 2 (Data), 3 (Permissions),
   4 (Login and Google; real Google login tried and working),
   5 (Owner menu management, checked working in the browser),
-  6 (Customer ordering), 7 (Order engine and tracking)
+  6 (Customer ordering), 7 (Order engine and tracking), 8 (Kitchen Display)
 AFTER PART 4 (login update, files delivered; check they are copied):
   "/" opens login; one login page for site and /admin; username or
   email login; new design in css/login.css.
@@ -64,6 +64,10 @@ PACKAGES: Django 6.1.2, django-unfold 0.110.0, python-dotenv 1.1.1,
   Pillow 12.0.0, django-allauth[socialaccount] 65.18.0,
   reportlab 5.1.0
 
-TESTS: python manage.py test myapp  (31 expected)
+TESTS: python manage.py test myapp  (37 expected)
+- Part 8: kitchen screen is in myapp/kitchen.py (templates/kitchen/,
+  js/kitchen.js, css/kitchen.css). Kitchen may also mark Served.
+  Least busy chef is assigned on Accept. Late = 20 minutes.
+  No raw-material page for chefs (decided by the student).
 PLANNED CHANGES: see "CHANGES TO LATER PARTS" in ROADMAP.txt
-NEXT STEP: Part 8 (Kitchen Display)
+NEXT STEP: Part 9 (Waiter POS)

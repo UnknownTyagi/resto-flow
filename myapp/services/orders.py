@@ -2,9 +2,9 @@ from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db import transaction
-from django.db.models import Max
+from django.db.models import Count, Max, Q
 
-from myapp.models import (DiningTable, MenuItem, Order, OrderItem, OrderStatusLog,
+from myapp.models import (DiningTable, Membership, MenuItem, Order, OrderItem, OrderStatusLog,
                           Restaurant, Role)
 
 # The only status moves that are allowed (roadmap section 7)
@@ -21,7 +21,7 @@ STAFF_MOVES = {
     'REJECTED': (Role.WAITER, Role.KITCHEN),
     'PREPARING': (Role.KITCHEN,),
     'READY': (Role.KITCHEN,),
-    'SERVED': (Role.WAITER,),
+    'SERVED': (Role.WAITER, Role.KITCHEN),
 }
 FINISHED = ('CLOSED', 'REJECTED', 'CANCELLED')  # these no longer hold a table
 STEPS = ('RECEIVED', 'ACCEPTED', 'PREPARING', 'READY', 'SERVED')
@@ -101,6 +101,15 @@ def free_table(order):
             DiningTable.objects.filter(pk=table.pk).update(status=DiningTable.Status.AVAILABLE)
 
 
+def least_busy_chef(restaurant):
+    """The kitchen member with the fewest orders being cooked, or None."""
+    chefs = Membership.objects.filter(restaurant=restaurant, role=Role.KITCHEN, user__is_active=True)
+    busy = Count('user__cooked_orders', filter=Q(user__cooked_orders__restaurant=restaurant,
+                                                 user__cooked_orders__status__in=('ACCEPTED', 'PREPARING')))
+    member = chefs.annotate(busy=busy).order_by('busy', 'pk').first()
+    return member.user if member else None
+
+
 @transaction.atomic
 def move_order(order, status, user, reason=''):
     """Change the status, write the log, free the table. Raises ValueError if not allowed."""
@@ -112,7 +121,9 @@ def move_order(order, status, user, reason=''):
     if status == 'CLOSED' and order.payment_status != 'PAID':
         raise ValueError('An order closes only when it is served and paid.')
     order.status = status
-    order.save(update_fields=['status', 'updated'])
+    if status == 'ACCEPTED' and not order.chef_id:
+        order.chef = least_busy_chef(order.restaurant)
+    order.save(update_fields=['status', 'chef', 'updated'])
     OrderStatusLog.objects.create(order=order, status=status, user=user, reason=reason.strip()[:200])
     if status == 'SERVED' and order.payment_status == 'PAID':
         return move_order(order, 'CLOSED', user)

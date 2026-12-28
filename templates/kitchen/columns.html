@@ -1,0 +1,41 @@
+<div class="kds__columns">
+    {% for column in columns %}
+    <section class="kds__column kds__column--{{ column.status|lower }}">
+        <h2>{{ column.title }} ({{ column.cards|length }})</h2>
+        {% for card in column.cards %}
+        <article class="ticket" data-created="{{ card.created }}" data-since="{{ card.since }}"
+                 data-status="{{ column.status }}">
+            <header><strong>RF{{ card.order.number }}</strong><span class="ticket__timer"></span></header>
+            <p class="ticket__meta">
+                {% if card.tables %}Table {{ card.tables }} · {{ card.order.pax }} people
+                {% elif card.order.order_type == 'DELIVERY' %}Delivery
+                {% else %}Takeaway{% endif %}
+                {% if card.order.chef %} · Chef {{ card.order.chef.username }}{% endif %}
+            </p>
+            <ul>{% for i in card.items %}
+                <li>{{ i.qty }} × {{ i.name_snapshot }}</li>
+                {% endfor %}
+            </ul>
+            {% if card.others %}<p class="ticket__meta">+ {{ card.others }} item(s) at other stations</p>{% endif %}
+            {% if card.order.note %}<p class="ticket__note">Note: {{ card.order.note }}</p>{% endif %}
+            <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{%
+                csrf_token %}
+                <input type="hidden" name="status" value="{{ column.next }}">
+                <button class="ticket__go">{{ column.button }}</button>
+            </form>
+            {% if column.status == 'RECEIVED' %}
+            <details>
+                <summary>Reject</summary>
+                <form method="post" action="{% url 'change_status' request.restaurant.slug card.order.number %}">{%
+                    csrf_token %}
+                    <input type="hidden" name="status" value="REJECTED">
+                    <input name="reason" placeholder="Reason" aria-label="Reason" maxlength="200" required>
+                    <button class="ticket__reject">Reject order</button>
+                </form>
+            </details>
+            {% endif %}
+        </article>
+        {% empty %}<p class="ticket__meta">No orders.</p>{% endfor %}
+    </section>
+    {% endfor %}
+</div>

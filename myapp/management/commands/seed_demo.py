@@ -60,7 +60,7 @@ class Command(BaseCommand):
                 item, _ = MenuItem.objects.get_or_create(
                     restaurant=shop, name=dish,
                     defaults={'category': category, 'price': price, 'is_vegetarian': veg})
-                if not item.photo:
+                if not item.photo or not item.photo.storage.exists(item.photo.name):
                     item.photo.save(f'{slug}-{item.pk}.jpg', placeholder(dish))
                 stock, _ = Ingredient.objects.get_or_create(
                     restaurant=shop, name=stock_name, defaults={'stock': 20, 'low_limit': 3})
